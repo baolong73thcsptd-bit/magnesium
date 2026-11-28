@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAGNESIUM (Mg) — Nguyên Tố Ánh Sáng Trắng Chói</title>
+  <style>
+    :root {
+      --bg-color: #090d16;
+      --card-bg: #111827;
+      --mg-white: #f8fafc;
+      --mg-silver: #94a3b8;
+      --mg-blue: #38bdf8;
+      --mg-green: #34d399;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(52, 211, 153, 0.12), transparent 40%);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      background: rgba(9, 13, 22, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 24px var(--mg-blue);
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--mg-blue);
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 8%;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1 1 460px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--mg-blue);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.45);
+    }
+
+    .hero-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .btn-burn {
+      padding: 13px 28px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #090d16;
+      background: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.7), 0 0 40px var(--mg-blue);
+      transition: 0.3s;
+    }
+
+    .btn-burn:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px #fff, 0 0 60px var(--mg-blue);
+    }
+
+    /* Periodic Tile & Bohr Model */
+    .visual-box {
+      flex: 1 1 360px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .element-tile {
+      width: 170px;
+      height: 195px;
+      background: linear-gradient(145deg, #1e293b, #0f172a);
+      border: 2px solid var(--mg-blue);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.25);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--mg-blue);
+    }
+
+    .tile-symbol {
+      font-size: 3.6rem;
+      font-weight: 800;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+      line-height: 1;
+    }
+
+    .tile-bottom {
+      text-align: center;
+    }
+
+    .tile-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    .tile-config {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* SVG Atom */
+    .atom-container {
+      width: 240px;
+      height: 240px;
+      position: relative;
+    }
+
+    .orbit-1 { animation: spin 7s linear infinite; transform-origin: 120px 120px; }
+    .orbit-2 { animation: spin-rev 11s linear infinite; transform-origin: 120px 120px; }
+    .orbit-3 { animation: spin 15s linear infinite; transform-origin: 120px 120px; }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes spin-rev {
+      100% { transform: rotate(-360deg); }
+    }
+
+    /* Sections */
+    section.content-section {
+      padding: 50px 8%;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #fff;
+      border-left: 4px solid var(--mg-blue);
+      padding-left: 14px;
+    }
+
+    /* Properties Grid */
+    .props-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .prop-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .prop-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .prop-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 26px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--mg-green);
+      box-shadow: 0 10px 25px rgba(52, 211, 153, 0.15);
+    }
+
+    .card h3 {
+      color: var(--mg-green);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Burn Flash Overlay */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      transition: opacity 0.15s ease-out;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 8%;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <header>
+    <div class="logo">Mg • MAGNESIUM</div>
+    <nav>
+      <a href="#properties">Thông số</a>
+      <a href="#reactions">Tính chất</a>
+      <a href="#applications">Ứng dụng</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="badge">KIM LOẠI KIỀM THỔ • NHÓM IIA</span>
+      <h1>Magnesium (Mg)</h1>
+      <p>
+        Nguyên tố hóa học có số hiệu nguyên tử 12, khối lượng nguyên tử 24,305 u. 
+        Magnesium là kim loại nhẹ màu trắng bạc, nổi tiếng với ngọn lửa cháy sáng chói lòa 
+        và đóng vai trò thiết yếu trong diệp lục thực vật cũng như cơ thể con người.
+      </p>
+      <button class="btn-burn" onclick="igniteMg()">🔥 MÔ PHỎNG ĐỐT CHÁY MAGNESIUM</button>
+    </div>
+
+    <div class="visual-box">
+      <div class="element-tile">
+        <div class="tile-top">
+          <span>12</span>
+          <span>24.305</span>
+        </div>
+        <div class="tile-symbol">Mg</div>
+        <div class="tile-bottom">
+          <div class="tile-name">Magnesium</div>
+          <div class="tile-config">[Ne] 3s²</div>
+        </div>
+      </div>
+
+      <div class="atom-container" title="Mô hình cấu tạo nguyên tử Magnesium (2 - 8 - 2)">
+        <svg viewBox="0 0 240 240" width="240" height="240">
+          <!-- Orbits -->
+          <circle cx="120" cy="120" r="36" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" />
+          <circle cx="120" cy="120" r="68" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="1.2" />
+          <circle cx="120" cy="120" r="102" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="1.5" stroke-dasharray="4 4" />
+
+          <!-- Nucleus -->
+          <circle cx="120" cy="120" r="16" fill="#38bdf8" />
+          <text x="120" y="124" text-anchor="middle" fill="#090d16" font-size="11" font-weight="800">12p</text>
+
+          <!-- Shell 1: 2 electrons -->
+          <g class="orbit-1">
+            <circle cx="120" cy="84" r="4" fill="#f8fafc" />
+            <circle cx="120" cy="156" r="4" fill="#f8fafc" />
+          </g>
+
+          <!-- Shell 2: 8 electrons -->
+          <g class="orbit-2">
+            <circle cx="120" cy="52" r="4" fill="#38bdf8" />
+            <circle cx="120" cy="188" r="4" fill="#38bdf8" />
+            <circle cx="52" cy="120" r="4" fill="#38bdf8" />
+            <circle cx="188" cy="120" r="4" fill="#38bdf8" />
+            <circle cx="72" cy="72" r="4" fill="#38bdf8" />
+            <circle cx="168" cy="168" r="4" fill="#38bdf8" />
+            <circle cx="168" cy="72" r="4" fill="#38bdf8" />
+            <circle cx="72" cy="168" r="4" fill="#38bdf8" />
+          </g>
+
+          <!-- Shell 3: 2 valence electrons -->
+          <g class="orbit-3">
+            <circle cx="120" cy="18" r="5.5" fill="#34d399" />
+            <circle cx="120" cy="222" r="5.5" fill="#34d399" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="properties">
+    <h2 class="section-title">Thông Số Vật Lý & Hóa Học</h2>
+    <div class="props-grid">
+      <div class="prop-item">
+        <div class="prop-label">Ký hiệu & Số hiệu</div>
+        <div class="prop-value">Mg (Z = 12)</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Khối lượng nguyên tử</div>
+        <div class="prop-value">24,305 u</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Cấu hình electron</div>
+        <div class="prop-value">1s² 2s² 2p⁶ 3s²</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Khối lượng riêng</div>
+        <div class="prop-value">1,738 g/cm³ (Nhẹ)</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Nhiệt độ nóng chảy</div>
+        <div class="prop-value">650 °C (923 K)</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Nhiệt độ sôi</div>
+        <div class="prop-value">1.091 °C (1.363 K)</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Số oxi hóa phổ biến</div>
+        <div class="prop-value">+2</div>
+      </div>
+      <div class="prop-item">
+        <div class="prop-label">Phát hiện bởi</div>
+        <div class="prop-value">Joseph Black (1755)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="reactions">
+    <h2 class="section-title">Tính Chất Nổi Bật</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Cháy Sáng Trắng Chói</h3>
+        <p>Khi đốt trong không khí, dải Magnesium cháy mạnh tạo ra ánh sáng trắng cực mạnh giàu tia UV và bột Magnesium Oxide (2Mg + O₂ → 2MgO).</p>
+      </div>
+      <div class="card">
+        <h3>Tính Khử Mạnh</h3>
+        <p>Mg dễ dàng nhường 2 electron lớp ngoài cùng để tạo ion Mg²⁺, phản ứng mạnh với axit loãng giải phóng khí Hydro và khử được nhiều oxit kim loại.</p>
+      </div>
+      <div class="card">
+        <h3>Lớp Màng Oxit Bảo Vệ</h3>
+        <p>Ở nhiệt độ thường, bề mặt Mg phủ một lớp màng MgO mỏng bền vững giúp kim loại không bị oxi hóa tiếp trong không khí khô.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section" id="applications">
+    <h2 class="section-title">Ứng Dụng Trong Đời Sống & Công Nghiệp</h2>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Hợp Kim Siêu Nhẹ</h3>
+        <p>Hợp kim Mg-Al được dùng rộng rãi trong chế tạo thân máy bay, tàu vũ trụ, khung laptop cao cấp và mâm xe thể thao nhờ nhẹ hơn nhôm tới 33%.</p>
+      </div>
+      <div class="card">
+        <h3>Vai Trò Sinh Học Thiết Yếu</h3>
+        <p>Mg là nguyên tử trung tâm của phân tử diệp lục (Chlorophyll) giúp cây quang hợp, đồng thời tham gia vào hơn 300 phản ứng enzyme trong cơ thể người.</p>
+      </div>
+      <div class="card">
+        <h3>Pháo Hoa & Pháo Sáng</h3>
+        <p>Bột Magnesium được sử dụng trong pháo hoa, pháo hiệu cứu hộ và đèn flash nhiếp ảnh cổ điển nhờ khả năng phát sáng cường độ cao.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Trang thông tin nguyên tố hóa học Magnesium (Mg) • Thiết kế trực quan phục vụ học tập & tra cứu.
+  </footer>
+
+  <script>
+    function igniteMg() {
+      const overlay = document.getElementById('flashOverlay');
+      overlay.style.opacity = '0.92';
+      setTimeout(() => {
+        overlay.style.transition = 'opacity 1.2s ease-out';
+        overlay.style.opacity = '0';
+      }, 150);
+      setTimeout(() => {
+        overlay.style.transition = 'opacity 0.15s ease-out';
+      }, 1400);
+    }
+  </script>
+</body>
+</html>
